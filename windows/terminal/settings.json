@@ -1,18 +1,10 @@
 {
     "$help": "https://aka.ms/terminal-documentation",
     "$schema": "https://aka.ms/terminal-profiles-schema",
-    "actions": 
+    "actions":
     [
         {
-            "command": 
-            {
-                "action": "moveTab",
-                "direction": "forward"
-            },
-            "id": "User.moveTab.793E2350"
-        },
-        {
-            "command": 
+            "command":
             {
                 "action": "sendInput",
                 "input": "\u001b\r"
@@ -24,7 +16,15 @@
             "id": "User.closePane"
         },
         {
-            "command": 
+            "command":
+            {
+                "action": "moveTab",
+                "direction": "forward"
+            },
+            "id": "User.moveTab.793E2350"
+        },
+        {
+            "command":
             {
                 "action": "sendInput",
                 "input": "\u001b\r"
@@ -32,7 +32,7 @@
             "id": "User.sendInput.8F63D3A9"
         },
         {
-            "command": 
+            "command":
             {
                 "action": "copy",
                 "singleLine": false
@@ -40,7 +40,11 @@
             "id": "User.copy.644BA8F2"
         },
         {
-            "command": 
+            "command": "find",
+            "id": "User.find"
+        },
+        {
+            "command":
             {
                 "action": "splitPane",
                 "split": "auto",
@@ -49,14 +53,10 @@
             "id": "User.splitPane.A6751878"
         },
         {
-            "command": "find",
-            "id": "User.find"
-        },
-        {
-            "command": 
+            "command":
             {
                 "action": "multipleActions",
-                "actions": 
+                "actions":
                 [
                     "duplicateTab",
                     {
@@ -74,7 +74,7 @@
             "name": "Restart tab"
         },
         {
-            "command": 
+            "command":
             {
                 "action": "openSettings",
                 "target": "settingsUI"
@@ -82,26 +82,26 @@
             "id": "User.openSettings.6CD791B"
         },
         {
-            "command": 
+            "command":
             {
                 "action": "nextTab"
             },
             "id": "User.nextTab.0"
         },
         {
-            "command": 
-            {
-                "action": "prevTab"
-            },
-            "id": "User.prevTab.0"
-        },
-        {
-            "command": 
+            "command":
             {
                 "action": "moveTab",
                 "direction": "backward"
             },
             "id": "User.moveTab.EF07D31B"
+        },
+        {
+            "command":
+            {
+                "action": "prevTab"
+            },
+            "id": "User.prevTab.0"
         },
         {
             "command": "paste",
@@ -112,7 +112,7 @@
     "copyOnSelect": false,
     "defaultProfile": "{57c7e7a9-c574-473b-aab0-ddd526ffaab9}",
     "firstWindowPreference": "defaultProfile",
-    "keybindings": 
+    "keybindings":
     [
         {
             "id": "User.sendInput.8F63D3A9",
@@ -176,24 +176,24 @@
         }
     ],
     "launchMode": "maximized",
-    "newTabMenu": 
+    "newTabMenu":
     [
         {
             "type": "remainingProfiles"
         }
     ],
-    "profiles": 
+    "profiles":
     {
-        "defaults": 
+        "defaults":
         {
             "elevate": false,
-            "font": 
+            "font":
             {
                 "face": "Cascadia Code NF"
             },
             "suppressApplicationTitle": false
         },
-        "list": 
+        "list":
         [
             {
                 "altGrAliasing": true,
@@ -204,7 +204,7 @@
                 "commandline": "pwsh",
                 "cursorShape": "bar",
                 "elevate": true,
-                "font": 
+                "font":
                 {
                     "face": "Cascadia Code NF",
                     "size": 12
@@ -236,7 +236,7 @@
                 "commandline": "pwsh -noprofile -c \"tsh ssh -t oloadmin@jlevitt \"\"sudo su - jlevitt -c 'screen -xr || /bin/bash'\"\"\"",
                 "cursorShape": "bar",
                 "elevate": true,
-                "font": 
+                "font":
                 {
                     "face": "Cascadia Mono",
                     "size": 12
@@ -261,7 +261,7 @@
                 "commandline": "C:\\Program Files\\Git\\bin\\bash.exe",
                 "cursorShape": "bar",
                 "elevate": true,
-                "font": 
+                "font":
                 {
                     "face": "Cascadia Mono",
                     "size": 12
@@ -301,7 +301,7 @@
                 "colorScheme": "Campbell",
                 "commandline": "pwsh",
                 "cursorShape": "bar",
-                "font": 
+                "font":
                 {
                     "face": "Cascadia Mono",
                     "size": 12
@@ -381,7 +381,7 @@
                 "commandline": "k9s",
                 "cursorShape": "bar",
                 "elevate": true,
-                "font": 
+                "font":
                 {
                     "face": "Cascadia Mono",
                     "size": 12
@@ -414,6 +414,18 @@
                 "guid": "{ceb38f16-8fb6-5803-922d-345767c81e09}",
                 "hidden": true,
                 "name": "Developer PowerShell for VS 18",
+                "source": "Windows.Terminal.VisualStudio"
+            },
+            {
+                "guid": "{a2fbb860-8b80-558c-946c-e24f9fddb8c9}",
+                "hidden": true,
+                "name": "Developer Command Prompt for VS 2022",
+                "source": "Windows.Terminal.VisualStudio"
+            },
+            {
+                "guid": "{aca5c2a0-f050-5620-b13e-f0a718360bfd}",
+                "hidden": true,
+                "name": "Developer PowerShell for VS 2022",
                 "source": "Windows.Terminal.VisualStudio"
             }
         ]

@@ -118,7 +118,7 @@ if ($Work)
 
     nvm install lts
     nvm use lts
-    npm install -g yarn@1
+    npm install -g yarn@1 @fission-ai/openspec@latest
 
     New-Item -ItemType Directory 'C:\Program Files\WinSW' -Force | Out-Null
     Invoke-WebRequest https://github.com/winsw/winsw/releases/download/v3.0.0-alpha.10/WinSW-x64.exe -OutFile 'C:\Program Files\WinSW\WinSW.exe'
