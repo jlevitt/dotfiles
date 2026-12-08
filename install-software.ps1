@@ -89,7 +89,6 @@ if ($Work)
     choco install baretail -y
     choco install rabbitmqadmin -y
     choco install mingw -y  # gcc for building the Go Agent (cgo)
-    choco install amazon-ecr-credential-helper -y
     choco install terraform --version 1.9.5 -y
     choco pin add --name=terraform
 }
@@ -127,6 +126,25 @@ if ($Work)
     {
         [Environment]::SetEnvironmentVariable('Path', "$machinePath;C:\Program Files\WinSW", 'Machine')
     }
+
+    # Amazon ECR credential helper. Chocolatey stops at 0.6.0, which can't read sso-session profiles, and it isn't on winget,
+    # so take AWS's release binary and check it against the published SHA256.
+    $ecrVersion = '0.13.0'
+    $ecrDir = 'C:\Program Files\Amazon\ECRCredentialHelper'
+    $ecrUrl = "https://amazon-ecr-credential-helper-releases.s3.us-east-2.amazonaws.com/$ecrVersion/windows-amd64/docker-credential-ecr-login.exe"
+    New-Item -ItemType Directory $ecrDir -Force | Out-Null
+    Invoke-WebRequest $ecrUrl -OutFile "$ecrDir\docker-credential-ecr-login.exe"
+    $ecrExpected = (Invoke-RestMethod "$ecrUrl.sha256").Split(' ')[0]
+    if ((Get-FileHash "$ecrDir\docker-credential-ecr-login.exe" -Algorithm SHA256).Hash -ne $ecrExpected)
+    {
+        Remove-Item "$ecrDir\docker-credential-ecr-login.exe"
+        throw "docker-credential-ecr-login.exe $ecrVersion failed its SHA256 check"
+    }
+    $machinePath = [Environment]::GetEnvironmentVariable('Path', 'Machine')
+    if ($machinePath -notlike "*$ecrDir*")
+    {
+        [Environment]::SetEnvironmentVariable('Path', "$machinePath;$ecrDir", 'Machine')
+    }
     # Internal tool with no download location, so it can't live in this public repo.
     if (-not (Test-Path "$env:ProgramFiles\omniprox\omniprox.exe"))
     {
@@ -153,6 +171,12 @@ Manual
 - [ ] Settings > Personalization > Taskbar > Widgets off (UCPD blocks scripted registry writes for this)
 - [ ] Spotify, from a non-admin shell (its installer refuses to run elevated): winget install -e --id Spotify.Spotify
 - [ ] Work dev environment setup guide
+- [ ] AWS SSO (work): copy ~/.aws/config from the old machine, or follow the "AWS SSO" page in the work wiki
+      (aws configure sso-session, then aws configure sso --profile <name> for each account). Then aws sso login --sso-session <session>
+- [ ] ECR pulls (work): `docker login` to ECR fails with "The stub received bad data" (the token is too long for
+      Windows Credential Manager), so route the registry to the helper in ~/.docker/config.json instead:
+      "credHelpers": { "<account-id>.dkr.ecr.<region>.amazonaws.com": "ecr-login" }
+      The helper reads AWS_PROFILE, so set it to the profile for the registry's account when pulling.
 - [ ] Vimium + vimium-options.json
 - [ ] Rsync for JetBrains remote run targets: install cygwin with openssh + rsync.
       In GoLand, set rsync and ssh to C:\cygwin64\bin\rsync.exe and C:\cygwin64\bin\ssh.exe.
