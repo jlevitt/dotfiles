@@ -27,6 +27,8 @@
 [core]
   editor = vim
   autocrlf = true
+  # Overrides Git for Windows' system default (false). Needs Developer Mode, which install-software.ps1 turns on.
+  symlinks = true
 [credential]
   helper = cache --timeout=3600
 [safe]
